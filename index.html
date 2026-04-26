@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a0f07" />
+    <title>The Dough Watch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --c-bg:         #faf5ec;
+        --c-bg2:        #f2e8d6;
+        --c-bg3:        #e8dac4;
+        --c-surface:    #fffdf6;
+        --c-surface2:   #f7f0e3;
+        --c-ink:        #1e1007;
+        --c-ink2:       #5c3a1e;
+        --c-ink3:       #9c7050;
+        --c-gold:       #c17f24;
+        --c-gold-light: #fdf0d8;
+        --c-gold-dark:  #8b5a10;
+        --c-amber:      #d4901a;
+        --c-crust:      #7a3f1a;
+        --c-warm:       #e8c88a;
+        --c-success:    #4a7c1f;
+        --c-danger:     #962020;
+        --c-info:       #1a5fa5;
+        --c-border:     rgba(90,50,20,0.12);
+        --c-border2:    rgba(90,50,20,0.20);
+        --r-sm:  8px;
+        --r-md:  14px;
+        --r-lg:  20px;
+        --r-xl:  28px;
+        --font-serif: 'Playfair Display', Georgia, serif;
+        --font-sans:  'DM Sans', system-ui, sans-serif;
+        --shadow-sm: 0 1px 4px rgba(30,10,0,0.07);
+        --shadow-md: 0 4px 16px rgba(30,10,0,0.10);
+        --shadow-lg: 0 8px 32px rgba(30,10,0,0.14);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --c-bg:         #120a04;
+          --c-bg2:        #1c1208;
+          --c-bg3:        #0e0804;
+          --c-surface:    #1e1208;
+          --c-surface2:   #281a0c;
+          --c-ink:        #f5ead8;
+          --c-ink2:       #c4986a;
+          --c-ink3:       #8c7055;
+          --c-gold:       #d4901a;
+          --c-gold-light: #2a1a06;
+          --c-gold-dark:  #f0b050;
+          --c-amber:      #e8a030;
+          --c-crust:      #c48050;
+          --c-warm:       #6a4a20;
+          --c-border:     rgba(200,140,60,0.12);
+          --c-border2:    rgba(200,140,60,0.20);
+        }
+      }
+
+      html, body { min-height: 100vh; }
+
+      body {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--c-ink);
+        background-color: var(--c-bg3);
+        background-image:
+          radial-gradient(ellipse at 15% 0%,   rgba(193,127,36,0.10) 0%, transparent 55%),
+          radial-gradient(ellipse at 85% 100%,  rgba(122,63,26,0.08)  0%, transparent 55%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        min-height: 100vh;
+      }
+
+      #root {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      #root > div {
+        width: 100%;
+        max-width: 430px;
+        min-height: 100vh;
+        background: var(--c-bg);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+        box-shadow: 0 0 80px rgba(0,0,0,0.20);
+        animation: pageFadeIn 0.30s ease;
+      }
+
+      @media (min-width: 600px) {
+        #root > div {
+          border-left:  1px solid var(--c-border2);
+          border-right: 1px solid var(--c-border2);
+        }
+      }
+
+      button {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--c-ink);
+        background: var(--c-surface);
+        border: 1px solid var(--c-border2);
+        border-radius: var(--r-sm);
+        padding: 8px 16px;
+        cursor: pointer;
+        transition: all 0.16s ease;
+        letter-spacing: 0.01em;
+        position: relative;
+      }
+      button:hover  { background: var(--c-surface2); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+      button:active { transform: scale(0.975); box-shadow: none; }
+      button:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; }
+
+      input, select, textarea {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        color: var(--c-ink);
+        background: var(--c-surface);
+        border: 1px solid var(--c-border2);
+        border-radius: var(--r-sm);
+        padding: 10px 13px;
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        width: 100%;
+      }
+      input:focus, select:focus, textarea:focus {
+        border-color: var(--c-gold);
+        box-shadow: 0 0 0 3px rgba(193,127,36,0.13);
+      }
+
+      ::-webkit-scrollbar       { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--c-border2); border-radius: 2px; }
+
+      @keyframes pageFadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes bakeGlow {
+        0%   { box-shadow: 0 0 0 0   rgba(193,127,36,0.65), var(--shadow-lg); }
+        50%  { box-shadow: 0 0 0 14px rgba(193,127,36,0),   0 8px 48px rgba(193,127,36,0.55); }
+        100% { box-shadow: 0 0 0 0   rgba(193,127,36,0.65), var(--shadow-lg); }
+      }
+      @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes floatUp {
+        0%, 100% { transform: translateY(0); }
+        50%       { transform: translateY(-8px); }
+      }
+      @keyframes breathe {
+        0%, 100% { opacity: 0.75; transform: scale(1); }
+        50%       { opacity: 1;    transform: scale(1.012); }
+      }
+      @keyframes shimmerGold {
+        0%   { background-position: -200% center; }
+        100% { background-position:  200% center; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
