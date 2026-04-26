@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState, useEffect }              from "react";
 import { AuthProvider, useAuth }            from "./context/AuthContext.jsx";
 import { StarterProvider, useStarters }     from "./context/StarterContext.jsx";
@@ -20,6 +21,22 @@ function Router() {
   const [screen,    setScreen]               = useState(null);
   const [navParams, setNavParams]            = useState({});
 
+=======
+import { useState, useEffect } from "react";
+import { StarterProvider, useStarters } from "./context/StarterContext.jsx";
+import StarterList     from "./screens/StarterList.jsx";
+import Dashboard       from "./screens/Dashboard.jsx";
+import FeedForm        from "./screens/FeedForm.jsx";
+import ObservationForm from "./screens/ObservationForm.jsx";
+import History         from "./screens/History.jsx";
+
+function Router() {
+  const { activeStarterId, starters, ready } = useStarters();
+  const [screen,    setScreen]    = useState(null);
+  const [navParams, setNavParams] = useState({});
+
+  // On first load decide where to go
+>>>>>>> ab969356b26541f21b0b22e673ed8bbb678f7c43
   useEffect(() => {
     if (!ready) return;
     const hasStarters = Object.keys(starters).length > 0;
@@ -33,9 +50,17 @@ function Router() {
 
   if (!ready || screen === null) {
     return (
+<<<<<<< HEAD
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
         <div style={{ textAlign: "center" }}>
           <div style={{ fontFamily: "var(--font-serif)", fontSize: "22px", color: "var(--c-gold)", marginBottom: "8px" }}>The Dough Watch</div>
+=======
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh", background: "var(--c-bg)" }}>
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: "22px", color: "var(--c-gold)", marginBottom: "8px" }}>
+            The Dough Watch
+          </div>
+>>>>>>> ab969356b26541f21b0b22e673ed8bbb678f7c43
           <div style={{ fontSize: "13px", color: "var(--c-ink3)" }}>Loading…</div>
         </div>
       </div>
@@ -48,6 +73,7 @@ function Router() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+<<<<<<< HEAD
   function handleBottomNav(tab) {
     const starterId = navParams.starterId ?? activeStarterId;
     if (tab === "dashboard")      navigate("dashboard",      { starterId });
@@ -75,10 +101,26 @@ function Router() {
       {screen === "editObservation" && <ObservationForm      starterId={starterId} feedId={feedId} obsId={obsId} navigate={navigate} />}
 
       {showNav && <BottomNav active={navActive} onNavigate={handleBottomNav} />}
+=======
+  const starterId = navParams.starterId ?? activeStarterId;
+  const feedId    = navParams.feedId    ?? null;
+  const obsId     = navParams.obsId     ?? null;
+
+  return (
+    <div style={{ minHeight: "100vh" }}>
+      {screen === "starterList"      && <StarterList     navigate={navigate} />}
+      {screen === "dashboard"        && <Dashboard       starterId={starterId} navigate={navigate} />}
+      {screen === "newFeed"          && <FeedForm        starterId={starterId} feedId={null}   navigate={navigate} />}
+      {screen === "editFeed"         && <FeedForm        starterId={starterId} feedId={feedId} navigate={navigate} />}
+      {screen === "newObservation"   && <ObservationForm starterId={starterId} feedId={feedId} obsId={null}   navigate={navigate} />}
+      {screen === "editObservation"  && <ObservationForm starterId={starterId} feedId={feedId} obsId={obsId}  navigate={navigate} />}
+      {screen === "history"          && <History         starterId={starterId} navigate={navigate} />}
+>>>>>>> ab969356b26541f21b0b22e673ed8bbb678f7c43
     </div>
   );
 }
 
+<<<<<<< HEAD
 function AppGate() {
   const { user, loading } = useAuth();
 
@@ -95,12 +137,16 @@ function AppGate() {
 
   if (!user) return <LoginScreen />;
 
+=======
+export default function App() {
+>>>>>>> ab969356b26541f21b0b22e673ed8bbb678f7c43
   return (
     <StarterProvider>
       <Router />
     </StarterProvider>
   );
 }
+<<<<<<< HEAD
 
 export default function App() {
   return (
@@ -109,3 +155,5 @@ export default function App() {
     </AuthProvider>
   );
 }
+=======
+>>>>>>> ab969356b26541f21b0b22e673ed8bbb678f7c43
